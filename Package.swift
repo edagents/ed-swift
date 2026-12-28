@@ -43,6 +43,7 @@ let package = Package(
             name: "Ed",
             dependencies: [.target(name: "EdFramework")],
             path: "Sources/Ed",
+            resources: [.process("PrivacyInfo.xcprivacy")],
             linkerSettings: [
                 .linkedFramework("CoreFoundation"),
                 .linkedFramework("Foundation"),
