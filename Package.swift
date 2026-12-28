@@ -8,9 +8,9 @@ let localFrameworkAbsolutePath = packageRoot.appendingPathComponent(localFramewo
 
 // Updated automatically by onde-ed's release-sdk-swift workflow.
 let releaseFrameworkURL =
-    "https://github.com/edagents/ed/releases/download/v1.9.0/EdFramework.xcframework.zip"
+    "https://github.com/edagents/ed/releases/download/v1.10.0/EdFramework.xcframework.zip"
 let releaseFrameworkChecksum =
-    "7e6d320a17a27c1a0655449d9a521a375cde49019c813b0c6118236697dbfed5"
+    "0ad4b1fa4f8e8cfb2a9c56defaa1ddccdd95ac2154750ad3af42db4a51e9f077"
 
 let edFrameworkTarget: Target
 if FileManager.default.fileExists(atPath: localFrameworkAbsolutePath) {
