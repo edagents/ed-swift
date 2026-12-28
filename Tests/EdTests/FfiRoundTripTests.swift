@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import Ed
 
@@ -16,6 +17,15 @@ import Testing
 @Test func agentAcceptsAnAppIDAndStartsEmpty() async {
     let agent = EdAgent(appID: "test-app")
     #expect(await agent.history().isEmpty)
+}
+
+// What the switch does is tested in Rust. This checks that the calls reach it.
+@Test func pulseSettingsReachTheRustCore() {
+    EdPulse.setSending(false)
+    EdPulse.setKey("not a publishable key")
+    EdPulse.setKey(nil)
+    EdPulse.setDataDirectory(FileManager.default.temporaryDirectory)
+    EdPulse.flush()
 }
 
 // These need a loaded model to do anything, so without one they must be

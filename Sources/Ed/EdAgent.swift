@@ -251,8 +251,8 @@ public actor EdAgent {
     private let approvals: ApprovalAdapter
     private nonisolated let eventHub: EventHub
 
-    /// - Parameter appID: Your Onde app id, so the engine reports usage under
-    ///   it. Pass `nil` for none.
+    /// - Parameter appID: Ignored. Use ``EdPulse/setKey(_:)`` to file usage
+    ///   reports under your app. Pass `nil`.
     public init(
         appID: String?,
         configuration: EdAgentConfiguration = .init(),

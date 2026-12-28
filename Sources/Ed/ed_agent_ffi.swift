@@ -678,7 +678,8 @@ public convenience init(executor: FfiToolExecutor, approvals: FfiApprovalHandler
 
     
     /**
-     * Like `new`, with an Onde app id so the engine reports usage under it.
+     * The same as `new`. The app id is ignored: use `set_pulse_key` to file
+     * usage reports under your app.
      */
 public static func newWithAppId(executor: FfiToolExecutor, approvals: FfiApprovalHandler, events: FfiEventListener, config: FfiAgentConfig?, appId: String?) -> FfiEdAgent  {
     return try!  FfiConverterTypeFfiEdAgent_lift(try! rustCall() {
@@ -3422,6 +3423,44 @@ public func defaultAgentModelConfig() -> FfiGgufModelConfig  {
     )
 })
 }
+/**
+ * Write the report queue to disk, without using the network.
+ */
+public func flushPulse()  {try! rustCall() {
+    uniffi_ed_agent_ffi_fn_func_flush_pulse($0
+    )
+}
+}
+/**
+ * Keep the report queue in `path`, a directory private to this app.
+ */
+public func setPulseDataDir(path: String)  {try! rustCall() {
+    uniffi_ed_agent_ffi_fn_func_set_pulse_data_dir(
+        FfiConverterString.lower(path),$0
+    )
+}
+}
+/**
+ * File later reports under the app that owns this publishable key
+ * (`onde_pk_…`). `None` reports anonymously. Never pass an inference API key.
+ */
+public func setPulseKey(key: String?)  {try! rustCall() {
+    uniffi_ed_agent_ffi_fn_func_set_pulse_key(
+        FfiConverterOptionString.lower(key),$0
+    )
+}
+}
+/**
+ * Turn Onde Pulse, the anonymous usage counts, on or off. It is on by default.
+ * Turning it off deletes what is queued. The choice is not saved, so call this
+ * on every start before loading a model.
+ */
+public func setPulseSending(sending: Bool)  {try! rustCall() {
+    uniffi_ed_agent_ffi_fn_func_set_pulse_sending(
+        FfiConverterBool.lower(sending),$0
+    )
+}
+}
 
 private enum InitializationResult {
     case ok
@@ -3442,6 +3481,18 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_ed_agent_ffi_checksum_func_default_agent_model_config() != 44321) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_ed_agent_ffi_checksum_func_flush_pulse() != 28062) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_ed_agent_ffi_checksum_func_set_pulse_data_dir() != 31181) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_ed_agent_ffi_checksum_func_set_pulse_key() != 46763) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_ed_agent_ffi_checksum_func_set_pulse_sending() != 7611) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_ed_agent_ffi_checksum_method_ffiedagent_cancel() != 42085) {
@@ -3513,7 +3564,7 @@ private let initializationResult: InitializationResult = {
     if (uniffi_ed_agent_ffi_checksum_constructor_ffiedagent_new() != 19584) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_ed_agent_ffi_checksum_constructor_ffiedagent_new_with_app_id() != 58709) {
+    if (uniffi_ed_agent_ffi_checksum_constructor_ffiedagent_new_with_app_id() != 8693) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_ed_agent_ffi_checksum_method_ffiapprovalhandler_approve() != 9982) {

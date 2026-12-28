@@ -9,7 +9,8 @@ Ed gives that model a safe way to ask your app to do things.
 
 It runs on iPhone, iPad, Mac, Apple TV, Apple Vision Pro, and Apple Watch. Model
 input, conversation history, and tool results stay on the device unless a tool
-you write deliberately sends data elsewhere.
+you write deliberately sends data elsewhere. Ed reports anonymous usage counts,
+which you can turn off: see [Onde Pulse](#onde-pulse).
 
 ## The mental model
 
@@ -111,7 +112,7 @@ await ed.setSystemPrompt("Be brief.")
 await ed.setSampling(EdSamplingConfiguration(temperature: 0.2))
 ```
 
-`EdAgent(appID:)` reports usage under your Onde app id. Pass a two-argument
+Use `EdAgent(appID: nil, approvalHandler:)` with a two-argument
 approval handler (`{ call, risk in ... }`) to learn whether a call is read-only
 or mutating, and watch for `EdEvent.textDelta` while `run` generates.
 
@@ -124,6 +125,22 @@ task.cancel()
 
 See [`Examples/EdExample`](Examples/EdExample) for a complete SwiftUI example
 with a read-only device tool and an approval-gated mutating tool.
+
+## Onde Pulse
+
+Ed reports anonymous counts to [Onde Pulse](https://pulse.ondeinference.com) by
+default: which models run, how many replies and how long they take, and the
+country from the device's region setting. No prompts, replies, file paths or
+account data. It works offline and never holds up a reply.
+
+```swift
+EdPulse.setSending(false)          // turn it off
+EdPulse.setKey("onde_pk_...")      // or file the counts under your app
+```
+
+The choice is not saved, so make the call on every start, before loading a
+model. The package ships a privacy manifest for these reports. Mention them in
+your app's privacy policy and in App Store Connect's privacy answers.
 
 ## Local development
 
